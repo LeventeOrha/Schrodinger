@@ -103,3 +103,109 @@ arma::cx_mat potential_double(double v0, double h, int M)
     }
     return V;
 }
+
+arma::cx_mat potential_single(double v0, double h, int M)
+{
+    arma::cx_mat V = arma::cx_mat(M, M).fill(0.0);
+    for(int i = 0; i < M; i++)
+    {
+        for(int j = 0; j < M; j++)
+        {
+            double x = i*h,
+                    y = j*h;
+            if((x > 0.48) && (x < 0.52)) // Pre-speficied numbers!! (magic numbers)
+            {
+                if((y > 0.525) || (y < 0.475))
+                {
+                    V(i, j) = v0;
+                }
+            }
+        }
+    }
+    return V;
+}
+
+arma::cx_mat starting_grid_single(int M, double h, std::vector<double> parameters)
+{
+    arma::cx_mat U = arma::cx_mat(M, M);
+    for(int i = 0; i < U.n_rows; i++)
+    {
+        for(int j = 0; j < U.n_cols; j++)
+        {
+            double  x = i*h,
+                    y = j*h;
+            U(i,j) = points_in_U(x, y, parameters);
+            if(i==0 || j == 0 || i == M-1 || j == M-1) // Boundary conditions
+            {
+                U(i,j) = 0.0;
+            }
+            if((x > 0.48) && (x < 0.52)) // Pre-speficied numbers!! (magic numbers)
+            {
+                if((y > 0.525) || (y < 0.475))
+                {
+                    U(i, j) = 0.0;
+                }
+            }
+        }
+    }
+    // Normalize it
+    double norm = arma::accu(arma::square(arma::abs(U))) * h * h;
+    U /= std::sqrt(norm);
+
+    // Just for check
+    printf("U.shape = (%d,%d)\n", U.n_rows, U.n_cols);
+    return U;
+}
+
+arma::cx_mat potential_triple(double v0, double h, int M)
+{
+    arma::cx_mat V = arma::cx_mat(M, M).fill(0.0);
+    for(int i = 0; i < M; i++)
+    {
+        for(int j = 0; j < M; j++)
+        {
+            double x = i*h,
+                    y = j*h;
+            if((x > 0.48) && (x < 0.52)) // Pre-speficied numbers!! (magic numbers)
+            {
+                if((y < 0.375) || ((y > 0.425) && (y < 0.475)) || ((y > 0.525) && (y < 0.575)) || (y > 0.625))
+                {
+                    V(i, j) = v0;
+                }
+            }
+        }
+    }
+    return V;
+}
+
+arma::cx_mat starting_grid_triple(int M, double h, std::vector<double> parameters)
+{
+    arma::cx_mat U = arma::cx_mat(M, M);
+    for(int i = 0; i < U.n_rows; i++)
+    {
+        for(int j = 0; j < U.n_cols; j++)
+        {
+            double  x = i*h,
+                    y = j*h;
+            U(i,j) = points_in_U(x, y, parameters);
+            if(i==0 || j == 0 || i == M-1 || j == M-1) // Boundary conditions
+            {
+                U(i,j) = 0.0;
+            }
+            if((x > 0.48) && (x < 0.52)) // Pre-speficied numbers!! (magic numbers)
+            {
+                if((y < 0.375) || ((y > 0.425) && (y < 0.475)) || ((y > 0.525) && (y < 0.575)) || (y > 0.625))
+                {
+                    U(i, j) = 0.0;
+                }
+            }
+        }
+    }
+    // Normalize it
+    double norm = arma::accu(arma::square(arma::abs(U))) * h * h;
+    U /= std::sqrt(norm);
+
+    // Just for check
+    printf("U.shape = (%d,%d)\n", U.n_rows, U.n_cols);
+    return U;
+}
