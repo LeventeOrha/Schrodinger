@@ -2,8 +2,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
+plt.rcParams.update({'font.size': 15})
+
 # Modifiable input data
-file_base = "V_1e10_s_broad" # Base of filename (both input and output!)
+file_base = "V_1e10_d_broad" # Base of filename (both input and output!)
 dt = 2.5e-5            # Timestep
 T = 0.002              # Final time
 h = 0.005              # Stepsize
@@ -58,16 +60,19 @@ def deviation(states, T, dt, file_base):    # Deviation from one in time
 def specific_times_p_real_imag(states, time_points: list, T, dt, file_base):  # Plot specific timepoints, the probability distribution and the real and imaginary part separately
     t_range = np.arange(0, T+dt, dt)
     if np.all(np.isin(time_points, t_range)):
-        fig_p, ax_p = plt.subplots(len(time_points), 1, figsize=(4, 15))
+        fig_p, ax_p = plt.subplots(len(time_points), 1, figsize=(4, 12))
         fig_simple, ax_simple = plt.subplots(len(time_points), 2, figsize=(10, 15))
         for i in range(len(time_points)):
             state = states[np.where(t_range == time_points[i])[0][0]]
             prob = np.abs(state)**2
             ax_p[i].imshow(prob, cmap="inferno")
-            ax_simple[i, 0].imshow(state.real, cmap="viridis")
-            ax_simple[i, 1].imshow(state.imag, cmap="viridis")
-        ax_simple[0,0].set_title("Re(u)")
-        ax_simple[0,1].set_title("Img(u)")
+            ax_p[i].set_title(f"t={time_points[i]}")
+            ax_simple[i, 0].imshow(state.real, cmap="hot", vmin=0)
+            ax_simple[i, 0].set_title(f"t={time_points[i]}")
+            ax_simple[i, 1].imshow(state.imag, cmap="hot", vmin=0)
+            ax_simple[i, 1].set_title(f"t={time_points[i]}")
+        #ax_simple[0,0].set_title("Re(u)")
+        #ax_simple[0,1].set_title("Img(u)")
         fig_p.tight_layout()
         fig_simple.tight_layout()
         fig_p.savefig(file_base + "_prob_at_times.pdf")
@@ -87,7 +92,7 @@ def animate_all_states(states, file_base):  # Animate all states
     plt.tight_layout()
     anim.save(file_base + ".gif", writer='pillow', fps=states.shape[0]/4) # Adaptive framerate
 
-def plot_along_line(states, x, file_base, T, dt, time):
+def plot_along_line(states, x, file_base, T, dt, time): # Plotting the probability at a given timestep, at a given x coordinate
     t_range = np.arange(0, T+dt, dt)
     j = int(x//h)
     state = states[np.where(t_range == time)[0][0]]
@@ -98,10 +103,27 @@ def plot_along_line(states, x, file_base, T, dt, time):
     fig.tight_layout()
     fig.savefig(file_base + "_one_line_time.pdf")
 
+
+def plot_along_lines_3(filenames: list, x: float, time: float, labels: list, T: float, dt: float): # Plotting the probability at a given timestep, at a given x coordinate for three models, on the same plot
+    t_range = np.arange(0, T+dt, dt)
+    j = int(x//h)
+    fig, ax = plt.subplots()
+    for i in range(len(filenames)):
+        states = read_in_complex(filenames[i] + '.txt')
+        state = states[np.where(t_range == time)[0][0]]
+        prob = h**2 * np.abs(state[:,j])**2
+        y = np.linspace(0,1,len(prob))
+        ax.plot(y, prob, label=labels[i])
+    ax.legend()
+    fig.tight_layout()
+    fig.savefig("Along_one_line_3.pdf")
+
+
+
 # Reading in the file
 states = read_in_complex(file_base + '.txt')
 print("States generated")
 
-plot_along_line(states, 0.8, file_base, T, dt, 0.002)
+specific_times_p_real_imag(states, [0.0, 0.001, 0.002], T, dt, file_base)
 
-animate_all_states(states, file_base)
+#plot_along_lines_3(["V_1e10_s_broad", "V_1e10_d_broad", "V_1e10_t_broad"], 0.8, 0.002, ['Single slit', 'Double slit', 'Triple slit'], T, dt)
