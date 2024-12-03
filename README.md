@@ -1,4 +1,4 @@
-# Solving the Schrödinger equation with the Crank-Nikolson scheme, in C++.
+# Solving the Schrödinger equation with the Crank-Nicolson scheme, in C++.
 
 ## Codes
 ### include
