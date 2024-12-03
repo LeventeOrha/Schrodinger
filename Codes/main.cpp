@@ -12,10 +12,10 @@ int main()
             T = 0.008,
             v0 = 1e10;
     int M = 1.0/h + 1;
-    std::vector<double> starting_parameters = {0.25, 0.05, 200.0, 0.5, 0.2, 0.0}; // x_c, sigma_x, p_x, y_c, sigma_y, p_y
+    std::vector<double> starting_parameters = {0.25, 0.05, 200.0, 0.5, 0.1, 0.0}; // x_c, sigma_x, p_x, y_c, sigma_y, p_y
 
-    arma::cx_mat U = starting_grid_single(M, h, starting_parameters),
-                 V = potential_single(v0, h, M-2);
+    arma::cx_mat U = starting_grid_double(M, h, starting_parameters),
+                 V = potential_double(v0, h, M-2);
     
     arma::sp_cx_mat A, B;
     fill_A_and_B(V, A, B, dt, h);
@@ -23,7 +23,7 @@ int main()
     arma::cx_vec u = vectorize_U(U),
                  b = arma::cx_vec(u.n_rows).fill(0.0);
     
-    FILE * output = fopen("V_1e10_s_broad.txt", "wt");
+    FILE * output = fopen("V_1e10_d.txt", "wt");
 
     save_vector(output, u); // Saving starting point, t=0
 

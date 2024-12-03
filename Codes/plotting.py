@@ -2,12 +2,12 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
-plt.rcParams.update({'font.size': 15})
+#plt.rcParams.update({'font.size': 15})
 
 # Modifiable input data
-file_base = "V_1e10_d_broad" # Base of filename (both input and output!)
+file_base = "V_1e10_d" # Base of filename (both input and output!)
 dt = 2.5e-5            # Timestep
-T = 0.002              # Final time
+T = 0.008              # Final time
 h = 0.005              # Stepsize
 
 def read_in_complex(file: str): # Read in the whole file, each line itself is a matrix, (real,img) format
@@ -43,7 +43,7 @@ def one_state(state, file_base):        # Plot one state
     print("Last point plotted!")
 
 def deviation(states, T, dt, file_base):    # Deviation from one in time
-    t_range = np.arange(0, T+dt, dt)        # Time range
+    t_range = np.arange(0, T+2*dt, dt)        # Time range
     deviation = []
     for state in states:
         total_probability = h**2 * np.sum(np.abs(state)**2)
@@ -124,6 +124,8 @@ def plot_along_lines_3(filenames: list, x: float, time: float, labels: list, T: 
 states = read_in_complex(file_base + '.txt')
 print("States generated")
 
-specific_times_p_real_imag(states, [0.0, 0.001, 0.002], T, dt, file_base)
+deviation(states, T, dt, file_base)
+
+#specific_times_p_real_imag(states, [0.0, 0.001, 0.002], T, dt, file_base)
 
 #plot_along_lines_3(["V_1e10_s_broad", "V_1e10_d_broad", "V_1e10_t_broad"], 0.8, 0.002, ['Single slit', 'Double slit', 'Triple slit'], T, dt)
