@@ -1,6 +1,6 @@
 #include<iostream>
 #include<armadillo>
-#include"../include/CK.hpp"
+#include"../include/CN.hpp"
 #include"../include/schrodinger.hpp"
 
 arma::sp_cx_mat fill_matrix(arma::cx_vec a, std::complex<double> r)

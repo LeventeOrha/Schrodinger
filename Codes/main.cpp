@@ -3,7 +3,7 @@
 #include<iostream>
 #include<armadillo>
 #include"./include/schrodinger.hpp"
-#include"./include/CK.hpp"
+#include"./include/CN.hpp"
 
 int main()
 {
