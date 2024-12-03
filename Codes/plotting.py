@@ -2,10 +2,10 @@ import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
 
-#plt.rcParams.update({'font.size': 15})
+plt.rcParams.update({'font.size': 15})
 
 # Modifiable input data
-file_base = "V_1e10_d" # Base of filename (both input and output!)
+file_base = "V_1e10_d_broad" # Base of filename (both input and output!)
 dt = 2.5e-5            # Timestep
 T = 0.008              # Final time
 h = 0.005              # Stepsize
@@ -38,6 +38,8 @@ def read_in_complex(file: str): # Read in the whole file, each line itself is a 
 def one_state(state, file_base):        # Plot one state
     fig, ax = plt.subplots()
     ax.imshow(np.abs(state), cmap='inferno')
+    ax.set_xticks([0, 100, 199], ['0', '0.5', '1'])
+    ax.set_yticks([0, 100, 199], ['0', '0.5', '1'])
     fig.tight_layout()
     fig.savefig(file_base + "_last.pdf")
     print("Last point plotted!")
@@ -67,10 +69,16 @@ def specific_times_p_real_imag(states, time_points: list, T, dt, file_base):  # 
             prob = np.abs(state)**2
             ax_p[i].imshow(prob, cmap="inferno")
             ax_p[i].set_title(f"t={time_points[i]}")
+            ax_p[i].set_xticks([0, 100, 199], ['0', '0.5', '1'])
+            ax_p[i].set_yticks([0, 100, 199], ['0', '0.5', '1'])
             ax_simple[i, 0].imshow(state.real, cmap="hot", vmin=0)
             ax_simple[i, 0].set_title(f"t={time_points[i]}")
+            ax_simple[i, 0].set_xticks([0, 100, 199], ['0', '0.5', '1'])
+            ax_simple[i, 0].set_yticks([0, 100, 199], ['0', '0.5', '1'])
             ax_simple[i, 1].imshow(state.imag, cmap="hot", vmin=0)
             ax_simple[i, 1].set_title(f"t={time_points[i]}")
+            ax_simple[i, 1].set_xticks([0, 100, 199], ['0', '0.5', '1'])
+            ax_simple[i, 1].set_yticks([0, 100, 199], ['0', '0.5', '1'])
         #ax_simple[0,0].set_title("Re(u)")
         #ax_simple[0,1].set_title("Img(u)")
         fig_p.tight_layout()
@@ -80,7 +88,9 @@ def specific_times_p_real_imag(states, time_points: list, T, dt, file_base):  # 
 
 def animate_all_states(states, file_base):  # Animate all states
     fig, ax = plt.subplots()
-    im_norm = ax.imshow(np.abs(states[0]), cmap="inferno")
+    im_norm = ax.imshow(np.abs(states[0]), cmap="inferno")    
+    ax.set_xticks([0, 100, 199], ['0', '0.5', '1'])
+    ax.set_yticks([0, 100, 199], ['0', '0.5', '1'])
 
     def update(frame):
         state = states[frame]
@@ -108,12 +118,14 @@ def plot_along_lines_3(filenames: list, x: float, time: float, labels: list, T: 
     t_range = np.arange(0, T+dt, dt)
     j = int(x//h)
     fig, ax = plt.subplots()
+    colors = ["blue", "red", "green"]
+    types = ["-", "-", "-"]
     for i in range(len(filenames)):
         states = read_in_complex(filenames[i] + '.txt')
         state = states[np.where(t_range == time)[0][0]]
         prob = h**2 * np.abs(state[:,j])**2
         y = np.linspace(0,1,len(prob))
-        ax.plot(y, prob, label=labels[i])
+        ax.plot(y, prob, label=labels[i], color=colors[i], ls=types[i])
     ax.legend()
     fig.tight_layout()
     fig.savefig("Along_one_line_3.pdf")
@@ -124,8 +136,10 @@ def plot_along_lines_3(filenames: list, x: float, time: float, labels: list, T: 
 states = read_in_complex(file_base + '.txt')
 print("States generated")
 
-deviation(states, T, dt, file_base)
+#one_state(states[int(states.shape[0]/2)], file_base)
+
+#deviation(states, T, dt, file_base)
 
 #specific_times_p_real_imag(states, [0.0, 0.001, 0.002], T, dt, file_base)
 
-#plot_along_lines_3(["V_1e10_s_broad", "V_1e10_d_broad", "V_1e10_t_broad"], 0.8, 0.002, ['Single slit', 'Double slit', 'Triple slit'], T, dt)
+plot_along_lines_3(["V_1e10_s_broad", "V_1e10_d_broad", "V_1e10_t_broad"], 0.8, 0.002, ['Single slit', 'Double slit', 'Triple slit'], T, dt)
