@@ -1,11 +1,12 @@
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation
+import os
 
 plt.rcParams.update({'font.size': 15})
 
 # Modifiable input data
-file_base = "V_1e10_d_broad" # Base of filename (both input and output!)
+file_base = "P345" # Base of filename (both input and output!)
 dt = 2.5e-5            # Timestep
 T = 0.008              # Final time
 h = 0.005              # Stepsize
@@ -133,13 +134,18 @@ def plot_along_lines_3(filenames: list, x: float, time: float, labels: list, T: 
 
 
 # Reading in the file
-states = read_in_complex(file_base + '.txt')
-print("States generated")
+if os.path.isfile(file_base + ".txt"):
+    states = read_in_complex(file_base + '.txt')
+    print("States generated")
 
-#one_state(states[int(states.shape[0]/2)], file_base)
+if file_base=="P1" or file_base=="P2":
+    deviation(states, T, dt, file_base)
 
-#deviation(states, T, dt, file_base)
+if file_base=="P3":
+    specific_times_p_real_imag(states, [0.0, 0.001, 0.002], T, dt, file_base)
 
-#specific_times_p_real_imag(states, [0.0, 0.001, 0.002], T, dt, file_base)
+if file_base == "P345":
+    plot_along_lines_3(["P4", "P3", "P5"], 0.8, 0.002, ['Single slit', 'Double slit', 'Triple slit'], T, dt)
 
-plot_along_lines_3(["V_1e10_s_broad", "V_1e10_d_broad", "V_1e10_t_broad"], 0.8, 0.002, ['Single slit', 'Double slit', 'Triple slit'], T, dt)
+if os.path.isfile(file_base + ".txt"):
+    animate_all_states(states, file_base)

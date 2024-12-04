@@ -15,7 +15,7 @@ arma::sp_cx_mat fill_matrix(arma::cx_vec a, std::complex<double> r)
             A(i+M, i) = r;
             A(i, i+M) = r;
         }
-        // Filling super and subdiagonal, with some exceptions, when (i+1) % M == 0, these values should remain zero
+        // Filling super and subdiagonal, with some exceptions, when (i+1) % M == 0, these values should remain zero - every Mth point
         if((i+1 < A.n_rows) && (((i+1) % M) != 0))
         {
             A(i+1, i) = r;

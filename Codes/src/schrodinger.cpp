@@ -90,8 +90,8 @@ arma::cx_mat potential_double(double v0, double h, int M)
     {
         for(int j = 0; j < M; j++)
         {
-            double x = i*h,
-                    y = j*h;
+            double x = (i+1)*h,
+                    y = (j+1)*h;
             if((x > 0.48) && (x < 0.52)) // Pre-speficied numbers!! (magic numbers)
             {
                 if((y < 0.425) || (y > 0.475 && y < 0.525) || (y > 0.575))
