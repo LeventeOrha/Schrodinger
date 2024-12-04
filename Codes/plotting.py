@@ -6,7 +6,7 @@ import os
 plt.rcParams.update({'font.size': 15})
 
 # Modifiable input data
-file_base = "P345" # Base of filename (both input and output!)
+file_base = "P345" # Base of filename (both input and output!) - for the triple lines, use 'P345'
 dt = 2.5e-5            # Timestep
 T = 0.008              # Final time
 h = 0.005              # Stepsize
